@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORM</title>
+</head>
+<body>
+    <form id="form" align="center">
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" placeholder="Name" required>
+        </div>
+        <br>
+        <div>
+            <label for="age">Age:</label>
+            <input type="number" name="age" id="age" placeholder="Age" required>
+        </div>
+        <br>
+        <div>
+            <p>Gender:</p>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+          
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+          
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label>
+          </div>
+          
+        <br>
+
+        <div>
+            <label for="country">Country:</label>
+            <select id="country" name="country" required>
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="Japan">Japan</option>
+                <option value="China">China</option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <p>Technological Stack:</p>
+
+            <input type="checkbox" id="html" name="tech" value="HTML">
+            <label for="html">HTML</label>
+          
+            <input type="checkbox" id="css" name="tech" value="CSS">
+            <label for="css">CSS</label>
+          
+            <input type="checkbox" id="js" name="tech" value="JS">
+            <label for="js">JavaScript</label>
+          
+            <input type="checkbox" id="react" name="tech" value="React">
+            <label for="react">React</label>
+          
+            <input type="checkbox" id="react-native" name="tech" value="React Native">
+            <label for="react-native">React Native</label>
+          </div>
+        <br>
+        <div>
+            <label for="address">Address:</label>
+            <textarea id="address" rows="3" name="address" required></textarea>
+        </div>
+        <br>
+        <div>
+            <label for="telephone">Telephone:</label>
+            <input type="tel" id="telephone" name="telephone" required>
+        </div>
+        <br>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <br>
+        <button type="reset" id="resetBtn">Reset</button>
+        <button type="submit">Submit</button>
+    </form>
+
+    <hr>
+    <div id="tableContainer" align="center"></div>
+
+    <script>
+
+        const form = document.querySelector('#form');
+        const tableContainer = document.querySelector('#tableContainer');
+        
+        form.onsubmit = (e)=>{
+            e.preventDefault();
+
+            const name = form.name.value;
+            const age = form.age.value
+            const gender = form.gender.value;
+            const country = form.country.value;
+            const address = form.address.value;
+            const telephone = form.telephone.value;
+            const email = form.email.value;
+            const techStack = [];
+
+            if(!name || !age || !gender || !country || !address || !telephone || !email){
+                alert("Please fill all required fields");
+                return;
+            }
+            form.tech.forEach((checkbox)=>{
+                if(checkbox.checked){
+                    techStack.push(checkbox.value);
+                }
+            });
+
+            if(techStack.length === 0){
+                alert("Please select at least one technological stack");
+                return;
+            }
+
+            const table = `
+                <table border="1" cellpadding="10">
+                    <tr>
+                        <th>Name</th>
+                        <td>${name}</td>
+                    </tr>
+                    <tr>
+                        <th>Age</th>
+                        <td>${age}</td>
+                    </tr>
+                    <tr>
+                        <th>Gender</th>
+                        <td>${gender}</td>
+                    </tr>
+                    <tr>
+                        <th>Country</th>
+                        <td>${country}</td>
+                    </tr>
+                    <tr>
+                        <th>Technological Stack</th>
+                        <td>${techStack.join(', ')}</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td>${address}</td>
+                    </tr>
+                    <tr>
+                        <th>Telephone</th>
+                        <td>${telephone}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>${email}</td>
+                    </tr>
+                </table>
+            `;  
+            tableContainer.innerHTML = table;
+
+            
+        }
+
+        form.onreset = ()=>{
+            tableContainer.innerHTML = '';
+        }
+        
+
+    </script>
+</body>
+</html>
