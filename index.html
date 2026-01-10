@@ -4,83 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FORM</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <form id="form" align="center">
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" name="name" id="name" placeholder="Name" required>
-        </div>
-        <br>
-        <div>
-            <label for="age">Age:</label>
-            <input type="number" name="age" id="age" placeholder="Age" required>
-        </div>
-        <br>
-        <div>
-            <p>Gender:</p>
-            <input type="radio" id="male" name="gender" value="Male" required>
-            <label for="male">Male</label>
-          
-            <input type="radio" id="female" name="gender" value="Female">
-            <label for="female">Female</label>
-          
-            <input type="radio" id="other" name="gender" value="Other">
-            <label for="other">Other</label>
-          </div>
-          
-        <br>
 
-        <div>
-            <label for="country">Country:</label>
-            <select id="country" name="country" required>
+<div class="form-card">
+    <header>
+        <h1>Personal Info</h1>
+        <p>Update your personal details here</p>
+    </header>
+
+    <form id="form">
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" name="name" id="name" placeholder="Your name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" name="age" id="age" placeholder="Your age" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="gender-selection">
+                <input type="radio" id="male" name="gender" value="Male" required>
+                <label for="male" class="gender-box">Male</label>
+
+                <input type="radio" id="female" name="gender" value="Female">
+                <label for="female" class="gender-box">Female</label>
+
+                <input type="radio" id="other" name="gender" value="Other">
+                <label for="other" class="gender-box">Other</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country" class="tall-select" required>
                 <option value="India">India</option>
                 <option value="USA">USA</option>
                 <option value="Japan">Japan</option>
                 <option value="China">China</option>
             </select>
         </div>
-        <br>
-        <div>
-            <p>Technological Stack:</p>
 
-            <input type="checkbox" id="html" name="tech" value="HTML">
-            <label for="html">HTML</label>
-          
-            <input type="checkbox" id="css" name="tech" value="CSS">
-            <label for="css">CSS</label>
-          
-            <input type="checkbox" id="js" name="tech" value="JS">
-            <label for="js">JavaScript</label>
-          
-            <input type="checkbox" id="react" name="tech" value="React">
-            <label for="react">React</label>
-          
-            <input type="checkbox" id="react-native" name="tech" value="React Native">
-            <label for="react-native">React Native</label>
-          </div>
-        <br>
-        <div>
-            <label for="address">Address:</label>
-            <textarea id="address" rows="3" name="address" required></textarea>
+        <div class="form-group">
+            <label>Technological Stack</label>
+        
+            <div class="custom-multi-select">
+                <div class="select-header" id="techHeader">
+                    <span class="select-placeholder">Your tech stack</span>
+                    <span class="arrow" id="techArrow">▼</span>
+                </div>
+        
+                <div class="select-dropdown" id="techDropdown">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="tech" value="HTML">
+                        <span>HTML</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="tech" value="CSS">
+                        <span>CSS</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="tech" value="JS">
+                        <span>JavaScript</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="tech" value="React">
+                        <span>React</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="tech" value="React Native">
+                        <span>React Native</span>
+                    </label>
+                </div>
+        
+            </div>
         </div>
-        <br>
-        <div>
-            <label for="telephone">Telephone:</label>
-            <input type="tel" id="telephone" name="telephone" required>
-        </div>
-        <br>
-        <div>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+        
+
+        <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" rows="3" name="address" placeholder="Your address" required></textarea>
         </div>
 
-        <br>
-        <button type="reset" id="resetBtn">Reset</button>
-        <button type="submit">Submit</button>
+        <div class="form-group">
+            <label for="telephone">Telephone</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="Your phone no." required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" required>
+        </div>
+
+        <div class="button-container">
+            <button type="reset" class="btn-reset">Reset</button>
+            <button type="submit" class="btn-submit">Submit</button>
+        </div>
+
     </form>
+</div>
 
-    <hr>
+    <br/>
     <div id="tableContainer" align="center"></div>
 
     <script>
@@ -160,6 +189,15 @@
             tableContainer.innerHTML = '';
         }
         
+        const techHeader = document.getElementById("techHeader");
+        const techDropdown = document.getElementById("techDropdown");
+        const techArrow = document.getElementById("techArrow");
+
+        techHeader.addEventListener("click", () => {
+            techDropdown.classList.toggle("open");
+            techArrow.classList.toggle("open");
+        });
+
 
     </script>
 </body>
