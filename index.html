@@ -21,9 +21,22 @@
             <input type="text" name="name" id="name" placeholder="Your name" required>
         </div>
 
+        <div id="age-tel">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" name="age" id="age" placeholder="Your age" required>
+            </div>
+    
+            <div class="form-group">
+                <label for="telephone">Telephone</label>
+                <input type="tel" id="telephone" name="telephone" placeholder="Your phone no." required>
+            </div>
+        </div>
+        
+
         <div class="form-group">
-            <label for="age">Age</label>
-            <input type="number" name="age" id="age" placeholder="Your age" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" required>
         </div>
 
         <div class="form-group">
@@ -56,7 +69,7 @@
             <div class="custom-multi-select">
                 <div class="select-header" id="techHeader">
                     <span class="select-placeholder">Your tech stack</span>
-                    <span class="arrow" id="techArrow">▼</span>
+                    <span class="arrow" id="techArrow">&#8964</span>
                 </div>
         
                 <div class="select-dropdown" id="techDropdown">
@@ -91,15 +104,7 @@
             <textarea id="address" rows="3" name="address" placeholder="Your address" required></textarea>
         </div>
 
-        <div class="form-group">
-            <label for="telephone">Telephone</label>
-            <input type="tel" id="telephone" name="telephone" placeholder="Your phone no." required>
-        </div>
-
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Your email address" required>
-        </div>
+        
 
         <div class="button-container">
             <button type="reset" class="btn-reset">Reset</button>
